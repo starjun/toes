@@ -135,7 +135,12 @@ func (p *QueryConfigRequest) MakeSqlByQueryConfig(tmpMap map[string]interface{})
 
 			continue
 		}
-		sql += strings.ToUpper(query.Lcon) + " "
+		// lcon 白名单收敛：转大写(TrimSpace)后仅认 OR，其余一律视作 AND，防止逻辑连接词拼 SQL 注入
+		lcon := strings.ToUpper(strings.TrimSpace(query.Lcon))
+		if lcon != "OR" {
+			lcon = "AND"
+		}
+		sql += lcon + " "
 		sql += getSqlStrByRev(query, k)
 		tmpMap[keyStr] = query.ReStrList
 	}
