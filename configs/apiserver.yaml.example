@@ -13,10 +13,10 @@ sqlite:
 
 # MySQL (生产环境)
 mysql:
-  host: rm-uf65u18gj63n1eqplko.mysql.rds.aliyuncs.com # MySQL 机器 ip 和端口，默认 127.0.0.1:3306
+  host: 127.0.0.1:3306 # MySQL 机器 ip 和端口，默认 127.0.0.1:3306
   username: root # MySQL 用户名(建议授权最小权限集)
-  password: 5SsmywjqCYjo8gDcKsfRCOKY07jTS8ov1dQl8a9Lz6M= # MySQL 用户密码
-  database: xingzhi # 系统所用的数据库名
+  password: <your-mysql-password> # MySQL 用户密码
+  database: <your-database-name> # 系统所用的数据库名
   maxIdleConnections: 100 # MySQL 最大空闲连接数，默认 100
   maxOpenConnections: 100 # MySQL 最大打开的连接数，默认 100
   maxConnectionLifeTime: 10s # 空闲连接最大存活时间，默认 10s
@@ -27,7 +27,7 @@ mysql:
 redis:
   host: 127.0.0.1:6379 # redis 地址，默认 127.0.0.1:6379
   username: # 用户名
-  password: 3k7BqcQV3O+JTbnaybg+TA== # redis 密码
+  password: <your-redis-password> # redis 密码
 
 
 log:
@@ -40,7 +40,7 @@ log:
 
 # 加密之后
 seckey:
-  jwtKey: eDhkc2FmYXNkZjk4YXNkZmphc2RmaTkw #
+  jwtKey: <your-jwt-secret-key> #
   jwtttl: 1024 # token 过期时间(分钟)
   pproftoken : off # 配置访问 pprof 是否启用 token 检查
 
@@ -53,7 +53,7 @@ checkHeader:
   time: true # 时间戳 开关
   seconds: 120 # 单位 s
   sign: true # 签名检查开关
-  key: "" # 防重放 sign 使用
+  key: <your-sign-key> # 防重放 sign 使用
 
 
 # 请求头相关配置
