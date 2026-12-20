@@ -67,29 +67,29 @@ func (p *QueryConfigRequest) Check() error {
 	return nil
 }
 
-func (p *QueryConfigRequest) MakeGormDbByQueryConfig(gormDB *gorm.DB) {
+func (p *QueryConfigRequest) MakeGormDbByQueryConfig(gormDB *gorm.DB) *gorm.DB {
 	tmpMap := make(map[string]interface{}, 50)
 	sql := p.MakeSqlByQueryConfig(tmpMap)
 	if len(tmpMap) > 0 {
-		gormDB.Where(sql, tmpMap)
+		gormDB = gormDB.Where(sql, tmpMap)
 	} else {
-		gormDB.Where(sql)
+		gormDB = gormDB.Where(sql)
 	}
 	if p.Deleted != 2 {
 		// gormDB.Statement.Unscoped
-		gormDB.Where("deleted_at IS NULL")
+		gormDB = gormDB.Where("deleted_at IS NULL")
 	}
 	order := p.Order
 	_tmp := "asc"
 	if len(order) == len(p.SortBy) {
 		if len(order) <= 0 {
-			gormDB.Order("id desc")
+			gormDB = gormDB.Order("id desc")
 		}
 		for i, s := range p.SortBy {
 			if order[i] == "desc" {
 				_tmp = "desc"
 			}
-			gormDB.Order(toSnakeCase(s) + " " + _tmp)
+			gormDB = gormDB.Order(toSnakeCase(s) + " " + _tmp)
 			//	db.Order(clause.OrderByColumn{Column: clause.Column{Name: "name"}, Desc: true})
 		}
 	}
@@ -98,9 +98,10 @@ func (p *QueryConfigRequest) MakeGormDbByQueryConfig(gormDB *gorm.DB) {
 			if order[0] == "desc" {
 				_tmp = "desc"
 			}
-			gormDB.Order(toSnakeCase(s) + " " + _tmp)
+			gormDB = gormDB.Order(toSnakeCase(s) + " " + _tmp)
 		}
 	}
+	return gormDB
 }
 
 func (p *QueryConfigRequest) MakeSqlByQueryConfig(tmpMap map[string]interface{}) string {

@@ -149,7 +149,7 @@ func AccountList(ctx context.Context, reqParam *QueryConfigRequest) (count int64
 		// 2 表示查询已删除
 		dbObj = dbObj.Unscoped()
 	}
-	reqParam.MakeGormDbByQueryConfig(dbObj)
+	dbObj = reqParam.MakeGormDbByQueryConfig(dbObj)
 	err = dbObj.
 		Offset(reqParam.Offset).
 		Limit(defaultLimit(reqParam.Limit)).
@@ -168,7 +168,7 @@ func AccountListExt(ctx context.Context, reqParam *QueryConfigRequest) (count in
 		// 2 表示查询已删除
 		dbObj = dbObj.Unscoped()
 	}
-	reqParam.MakeGormDbByQueryConfig(dbObj)
+	dbObj = reqParam.MakeGormDbByQueryConfig(dbObj)
 	err = dbObj.
 		Offset(reqParam.Offset).
 		Limit(defaultLimit(reqParam.Limit)).
