@@ -2,7 +2,6 @@ package model
 
 import (
 	"errors"
-	"log"
 	"regexp"
 	"strconv"
 	"strings"
@@ -75,10 +74,6 @@ func (p *QueryConfigRequest) MakeGormDbByQueryConfig(gormDB *gorm.DB) *gorm.DB {
 	} else {
 		gormDB = gormDB.Where(sql)
 	}
-	if p.Deleted != 2 {
-		// gormDB.Statement.Unscoped
-		gormDB = gormDB.Where("deleted_at IS NULL")
-	}
 	order := p.Order
 	_tmp := "asc"
 	if len(order) == len(p.SortBy) {
@@ -146,8 +141,6 @@ func (p *QueryConfigRequest) MakeSqlByQueryConfig(tmpMap map[string]interface{})
 		tmpMap[keyStr] = query.ReStrList
 	}
 	sql += ") "
-	log.Println("tmpMap", "tmpMap", tmpMap)
-	log.Println("sql", "sql", sql)
 	return sql
 }
 
