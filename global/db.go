@@ -7,6 +7,8 @@ import (
 	"gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 	mysqllogger "gorm.io/gorm/logger"
+	"os"
+	"path/filepath"
 	"strings"
 	"toes/internal/utils"
 )
@@ -22,6 +24,10 @@ func InitStore() error {
 	// 优先使用 SQLite（本地开发模式）
 	if Cfg.Sqlite.Enabled {
 		LogInfow("使用 SQLite 数据库", "path", Cfg.Sqlite.Path)
+		// 自愈数据库目录：fresh clone 首跑时 data/ 不存在 sqlite 会打不开文件
+		if dir := filepath.Dir(Cfg.Sqlite.Path); dir != "" && dir != "." {
+			_ = os.MkdirAll(dir, 0755)
+		}
 		DB, err = newSqlite(&Cfg.Sqlite)
 		if err != nil {
 			LogErrorw("sqlite连接失败", "Subject", "sqlite", "Result", err)

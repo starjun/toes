@@ -6,6 +6,7 @@ import (
 	"go.uber.org/zap/zapcore"
 	"gopkg.in/natefinch/lumberjack.v2"
 	"os"
+	"path/filepath"
 	"time"
 )
 
@@ -20,6 +21,10 @@ func InitLog(_log *Log) {
 }
 
 func getLogger(_log *Log) {
+	// 自愈日志目录：fresh clone 首跑时 logs/ 不存在会导致 lumberjack 打不开文件
+	if dir := filepath.Dir(_log.Path); dir != "" && dir != "." {
+		_ = os.MkdirAll(dir, 0755)
+	}
 	var level zapcore.Level
 	switch _log.Level {
 	case "debug":
