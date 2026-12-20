@@ -1,0 +1,18 @@
+-- toes v0.1 SQLite 初始化表结构（快速开始用）
+-- 用法: sqlite3 data/toes.db < docs/sqlite-init.sql
+CREATE TABLE IF NOT EXISTS user (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT NOT NULL UNIQUE,
+  password TEXT DEFAULT NULL,
+  tel TEXT DEFAULT NULL,
+  email TEXT DEFAULT NULL,
+  state INTEGER DEFAULT 1,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  deleted_at DATETIME DEFAULT NULL
+);
+CREATE TABLE IF NOT EXISTS user_ext (
+  username TEXT NOT NULL PRIMARY KEY,
+  role TEXT DEFAULT NULL,
+  ext TEXT DEFAULT NULL
+);

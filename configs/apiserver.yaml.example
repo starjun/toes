@@ -48,11 +48,11 @@ seckey:
 # 防重放
 checkHeader:
   all: false # 放重放总开关
-  nonce: true # 随机数 开关
+  nonce: false # 快速开始默认关闭;生产环境建议开启防重放
   nonceCacheSeconds: 30 # 单位 s
-  time: true # 时间戳 开关
+  time: false # 快速开始默认关闭
   seconds: 120 # 单位 s
-  sign: true # 签名检查开关
+  sign: false # 快速开始默认关闭
   key: <your-sign-key> # 防重放 sign 使用
 
 
